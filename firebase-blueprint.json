@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user game data including coins and energy.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "coins": { "type": "number" },
+        "energy": { "type": "number" },
+        "maxEnergy": { "type": "number" },
+        "tapsPerClick": { "type": "number" },
+        "lastTap": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "coins", "energy"]
+    },
+    "GlobalSettings": {
+      "title": "Global Settings",
+      "description": "Admin-controlled settings for the game.",
+      "type": "object",
+      "properties": {
+        "baseTapsPerClick": { "type": "number" },
+        "baseMaxEnergy": { "type": "number" },
+        "energyRegenRate": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user game state."
+    },
+    "/settings/global": {
+      "schema": "GlobalSettings",
+      "description": "Global game parameters."
+    }
+  }
+}
